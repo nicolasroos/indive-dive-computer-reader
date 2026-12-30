@@ -198,6 +198,10 @@ on_sample (dc_sample_type_t type, const dc_sample_value_t *value, void *userdata
 	case DC_SAMPLE_DECO:
 		js_sample (type, value->deco.type, value->deco.time);
 		break;
+	case DC_SAMPLE_LOCATION:
+		/* 100: our own number, so that it holds when the library's list grows. */
+		js_sample (100, value->location.latitude, value->location.longitude);
+		break;
 	default:
 		break;
 	}
